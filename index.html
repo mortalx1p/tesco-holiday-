@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesco Rewards Programme</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #EE1C25;
+    --red-dark: #B5101A;
+    --red-light: #FFF0F0;
+    --blue: #00539F;
+    --blue-light: #E8F2FF;
+    --accent: #F8991D;
+    --text: #1a1215;
+    --muted: #5a5a6a;
+    --border: #e8e0e0;
+    --bg: #fdf7f7;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(0,83,159,0.4); }
+    50%       { box-shadow: 0 4px 36px rgba(0,83,159,0.75); }
+  }
+  @keyframes orb1 {
+    0%, 100% { transform: scale(1) translate(0,0); }
+    50%       { transform: scale(1.1) translate(12px, -8px); }
+  }
+  @keyframes orb2 {
+    0%, 100% { transform: scale(1) translate(0,0); }
+    50%       { transform: scale(0.9) translate(-8px, 10px); }
+  }
+  @keyframes badgePop {
+    0%   { transform: scale(0.8); opacity: 0; }
+    70%  { transform: scale(1.06); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes navSlide {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--red);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    box-shadow: 0 2px 12px rgba(238,28,37,0.35);
+    animation: navSlide 0.5s cubic-bezier(.22,1,.36,1) both;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+  }
+  .nav-brand span { color: #ffffff; opacity: 0.85; font-weight: 600; }
+  .nav-cta {
+    background: white;
+    color: var(--red);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 55%, #ff4a52 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px 90px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-orb1 {
+    position: absolute; top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    background: rgba(0,83,159,0.18);
+    border-radius: 50%;
+    animation: orb1 6s ease-in-out infinite;
+  }
+  .hero-orb2 {
+    position: absolute; bottom: -70px; left: -70px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    animation: orb2 8s ease-in-out infinite;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: white;
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    animation: badgePop 0.6s 0.2s cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 54px);
+    font-weight: 800;
+    line-height: 1.13;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+    animation: fadeUp 0.7s 0.35s cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero h1 span { color: #FFE066; }
+  .hero p {
+    font-size: 17px;
+    opacity: 0.9;
+    max-width: 560px;
+    margin: 0 auto 38px;
+    line-height: 1.65;
+    font-weight: 600;
+    animation: fadeUp 0.7s 0.5s cubic-bezier(.22,1,.36,1) both;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 17px 48px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    animation: fadeUp 0.7s 0.65s cubic-bezier(.22,1,.36,1) both, pulse 2.5s 1.5s ease-in-out infinite;
+    letter-spacing: 0.2px;
+    transition: transform 0.18s, box-shadow 0.18s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+  .btn-primary:hover::after { left: 150%; }
+  .btn-primary:hover { transform: translateY(-3px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* hero stats */
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.8s cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #FFE066;
+    display: block;
+    line-height: 1;
+  }
+  .hero-stat-lbl {
+    font-size: 12px;
+    opacity: 0.75;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    animation: fadeIn 0.5s 0.9s both;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .trust-item:hover { color: var(--red); }
+  .trust-item svg { color: var(--red); flex-shrink: 0; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 72px 20px; }
+  .section-alt { background: white; }
+  .container { max-width: 920px; margin: 0 auto; }
+  .section-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: clamp(22px, 4vw, 33px);
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 48px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .step-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 24px;
+    text-align: center;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .step-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 8px 28px rgba(238,28,37,0.1);
+    transform: translateY(-4px);
+  }
+  .step-num {
+    width: 46px; height: 46px;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 auto 16px;
+    transition: transform 0.25s;
+  }
+  .step-card:hover .step-num { transform: scale(1.12); }
+  .step-icon {
+    font-size: 30px;
+    margin-bottom: 13px;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .step-card:hover .step-icon { transform: scale(1.18) rotate(-5deg); }
+  .step-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .step-card p  { font-size: 14px; color: var(--muted); font-weight: 600; line-height: 1.6; }
+  .progress-wrap {
+    background: var(--red-light);
+    border-radius: 100px;
+    height: 6px;
+    margin-top: 14px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--red);
+    border-radius: 100px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(.22,1,.36,1);
+  }
+
+  /* ── TOPICS ── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .topic-card {
+    background: var(--red-light);
+    border: 1.5px solid rgba(238,28,37,0.12);
+    border-radius: 14px;
+    padding: 22px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: background 0.22s, border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+  }
+  .topic-card:hover {
+    background: #ffdcdd;
+    border-color: rgba(238,28,37,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(238,28,37,0.1);
+  }
+  .topic-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .topic-card:hover .topic-icon { transform: scale(1.2) rotate(8deg); }
+  .topic-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .topic-card p  { font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--red);
+    border-radius: 22px;
+    padding: 56px 40px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+  .cta-banner:hover { box-shadow: 0 16px 48px rgba(238,28,37,0.35); }
+  .cta-orb {
+    position: absolute; top: -50px; right: -50px;
+    width: 210px; height: 210px;
+    background: rgba(0,83,159,0.18);
+    border-radius: 50%;
+    animation: orb1 7s ease-in-out infinite;
+  }
+  .cta-orb2 {
+    position: absolute; bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    animation: orb2 9s ease-in-out infinite;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-banner h2 {
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .cta-banner h2 span { color: #FFE066; }
+  .cta-banner p { font-size: 16px; opacity: 0.88; margin-bottom: 32px; font-weight: 600; }
+  .disclaimer { margin-top: 16px; font-size: 12px; opacity: 0.6; font-weight: 600; }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .faq-item.open {
+    border-color: rgba(238,28,37,0.3);
+    box-shadow: 0 4px 16px rgba(238,28,37,0.08);
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: left;
+    gap: 12px;
+    transition: background 0.2s;
+  }
+  .faq-q:hover { background: var(--bg); }
+  .faq-arrow {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    background: var(--red-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(.22,1,.36,1), background 0.2s;
+    font-size: 13px;
+    color: var(--red);
+  }
+  .faq-item.open .faq-arrow {
+    transform: rotate(180deg);
+    background: var(--red);
+    color: white;
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(.22,1,.36,1), padding 0.3s;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.7;
+    padding: 0 20px;
+    border-top: 0 solid var(--border);
+  }
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding: 14px 20px 18px;
+    border-top-width: 1px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--red-dark);
+    color: white;
+    text-align: center;
+    padding: 36px 20px;
+  }
+  .footer-brand {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .footer-brand span { opacity: 0.8; font-weight: 600; }
+  footer p {
+    font-size: 12px;
+    opacity: 0.6;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto;
+    font-weight: 600;
+  }
+  footer .copy { margin-bottom: 10px; font-size: 13px; opacity: 0.75; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Tesco <span>Rewards</span></a>
+  <a href="https://trksy.org/aff_c?offer_id=1179&aff_id=38845&source=tes" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎁 Holiday Special!</div>
+    <h1>Earn Up to <span>£750</span><br>This Holiday Season!</h1>
+    <p>Tesco wants to reward you! Complete our customer survey and unwrap amazing rewards for sharing your shopping experience. 🎁</p>
+    <a href="https://trksy.org/aff_c?offer_id=1179&aff_id=38845&source=tes" class="btn-primary">Get Started</a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="750">£0</span>
+        <span class="hero-stat-lbl">Max Reward</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="50000">0</span>
+        <span class="hero-stat-lbl">Participants</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="5" data-suffix=" min">0</span>
+        <span class="hero-stat-lbl">To Complete</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    100% Secure & Private
+  </div>
+  <div class="trust-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Takes Under 5 Minutes
+  </div>
+  <div class="trust-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    No Purchase Required
+  </div>
+  <div class="trust-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Thousands Already Rewarded
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal">Simple Process</div>
+    <h2 class="section-title reveal">How It Works</h2>
+    <p class="section-sub reveal">Three easy steps to claim your reward for sharing your Tesco experience.</p>
+    <div class="steps">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <span class="step-icon">📝</span>
+        <h3>Share Your Experience</h3>
+        <p>Complete our customer survey about your recent Tesco shopping visit.</p>
+        <div class="progress-wrap"><div class="progress-fill" data-width="100"></div></div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <span class="step-icon">✅</span>
+        <h3>Complete Verification</h3>
+        <p>Verify your survey responses and confirm your shopping preferences.</p>
+        <div class="progress-wrap"><div class="progress-fill" data-width="65"></div></div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <span class="step-icon">💰</span>
+        <h3>Claim Your Reward</h3>
+        <p>Receive up to £750 based on your survey completion and engagement level.</p>
+        <div class="progress-wrap"><div class="progress-fill" data-width="35"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY TOPICS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-label reveal">What We Ask</div>
+    <h2 class="section-title reveal">Survey Topics</h2>
+    <p class="section-sub reveal">Your honest feedback helps Tesco improve across all areas of the shopping experience.</p>
+    <div class="topics-grid">
+      <div class="topic-card reveal">
+        <div class="topic-icon">⭐</div>
+        <div><h4>Store Experience</h4><p>Rate your overall shopping experience in-store or online.</p></div>
+      </div>
+      <div class="topic-card reveal">
+        <div class="topic-icon">🙌</div>
+        <div><h4>Customer Service</h4><p>Evaluate staff helpfulness and friendliness during your visit.</p></div>
+      </div>
+      <div class="topic-card reveal">
+        <div class="topic-icon">🕐</div>
+        <div><h4>Store Hours</h4><p>Feedback on operating hours and checkout convenience.</p></div>
+      </div>
+      <div class="topic-card reveal">
+        <div class="topic-icon">🛒</div>
+        <div><h4>Product Selection</h4><p>Rate variety and availability of the products you shop for.</p></div>
+      </div>
+      <div class="topic-card reveal">
+        <div class="topic-icon">💷</div>
+        <div><h4>Pricing & Value</h4><p>Share your thoughts on pricing, deals, and Clubcard offers.</p></div>
+      </div>
+      <div class="topic-card reveal">
+        <div class="topic-icon">✨</div>
+        <div><h4>Store Cleanliness</h4><p>Rate the cleanliness and organisation of your local store.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-orb"></div>
+      <div class="cta-orb2"></div>
+      <div class="cta-inner">
+        <h2>Ready for Your <span>£750 Reward?</span></h2>
+        <p>Join thousands of customers already earning rewards by sharing their Tesco experience.</p>
+        <a href="https://trksy.org/aff_c?offer_id=1179&aff_id=38845&source=tes" class="btn-primary">Get Started</a>
+        <div class="disclaimer">* Rewards vary based on survey completion level and engagement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-label reveal">Got Questions?</div>
+    <h2 class="section-title reveal">Frequently Asked Questions</h2>
+    <p class="section-sub reveal">Everything you need to know about the Tesco Rewards Programme.</p>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          💰 How much can I earn from the survey?
+          <div class="faq-arrow">▾</div>
+        </button>
+        <div class="faq-a">Participants can earn up to £750 depending on their level of survey completion and engagement. Reward amounts are determined after your survey is submitted and verified.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ⏱️ How long does the survey take?
+          <div class="faq-arrow">▾</div>
+        </button>
+        <div class="faq-a">Most participants complete the survey in under 5 minutes. The survey is designed to be quick and straightforward so you can get back to your day without hassle.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          📬 When will I receive my reward?
+          <div class="faq-arrow">▾</div>
+        </button>
+        <div class="faq-a">Rewards are processed after your survey submission is verified. You will receive instructions on how to claim your reward via the contact details you provide.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ✅ Is this programme legitimate?
+          <div class="faq-arrow">▾</div>
+        </button>
+        <div class="faq-a">Yes. This is a legitimate customer feedback and rewards programme. Your responses are used to improve Tesco's services, and rewards are given as a thank-you for your participation.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          📋 What information do I need to provide?
+          <div class="faq-arrow">▾</div>
+        </button>
+        <div class="faq-a">You'll need to share your recent shopping experience and answer questions about store quality, customer service, and products. Basic contact information is required to deliver your reward.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          🔄 Can I participate multiple times?
+          <div class="faq-arrow">▾</div>
+        </button>
+        <div class="faq-a">The programme is currently open for one participation per household. We encourage all eligible members of your household to take part to maximise your potential reward.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Tesco <span>Rewards</span></span>
+  <p class="copy">© 2025 Tesco PLC. All rights reserved.</p>
+  <p>This programme is subject to terms and conditions. Rewards are provided as stated and may vary based on participation level. Tesco reserves the right to modify or discontinue this programme at any time. Personal information collected is protected under our privacy policy and used solely for programme administration and reward distribution.</p>
+</footer>
+
+<script>
+  /* ── SCROLL REVEAL ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal'));
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = (idx * 0.08) + 's';
+        el.classList.add('visible');
+        observer.unobserve(el);
+        el.querySelectorAll('.progress-fill').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  /* ── FAQ TOGGLE ── */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── COUNT UP ── */
+  function animateCount(el, target, prefix, suffix, duration) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const tick = () => {
+      start = Math.min(start + step, target);
+      const display = target >= 1000 ? Math.round(start / 1000) + 'K+' : (suffix === ' min' ? Math.round(start) + suffix : prefix + Math.round(start));
+      el.textContent = display;
+      if (start < target) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const statEls = document.querySelectorAll('.hero-stat-num');
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.textContent.startsWith('£') ? '£' : '';
+        animateCount(el, target, prefix, suffix, 1400);
+        statsObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  statEls.forEach(el => statsObserver.observe(el));
+</script>
+</body>
+</html>
